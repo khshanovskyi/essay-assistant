@@ -114,14 +114,12 @@ class EssayAssistantApplication(ChatCompletion):
                                 argument_chunk = tool_call_delta.function.arguments or ''
                                 tool_call.function.arguments += argument_chunk
 
-        print("call")
         assistant_message = Message(
             role=Role.ASSISTANT,
             content=content,
             tool_calls=[ToolCall.validate(tool_call) for tool_call in tool_call_index_map.values()]
         )
         if assistant_message.tool_calls:
-            print("call tools")
             tasks = [
                 self._process_tool_call(
                     tool_call=tool_call,
